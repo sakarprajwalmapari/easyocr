@@ -4,13 +4,15 @@ import re
 import six
 import math
 import torch
-import pandas  as pd
+import pandas as pd
+import itertools  # add this
 
 from natsort import natsorted
 from PIL import Image
 import numpy as np
 from torch.utils.data import Dataset, ConcatDataset, Subset
-from torch._utils import _accumulate
+# from torch._utils import _accumulate   # ❌ remove this
+_accumulate = itertools.accumulate       # ✅ add this
 import torchvision.transforms as transforms
 
 def contrast_grey(img):
